@@ -1,0 +1,172 @@
+#Week8
+student_data<- read.csv("C:/Users/aalie/Downloads/student_data.csv")
+# Check how many students failed
+nrow(Student_fail)
+
+# See only specific columns (e.g., student_id, student_name, gender)
+Student_fail_summary <- Student_fail[, c("student_id", "student_name", "gender", "final_exam_mark")]
+View(Student_fail_summary)
+
+install.packages("dplyr")
+library(dplyr)
+install.packages("readr")
+
+#question1
+library(dplyr)
+
+student_data <- read.csv("C:/Users/aalie/Downloads/student_data.csv")
+
+# Show details of students whose final_exam_mark is greater than 80
+high_scorers <- student_data %>% 
+  filter(final_exam_mark > 80)
+
+View(high_scorers)
+
+#question2
+library(dplyr)
+
+# Arrange dataset in ascending order based on coursework_mark
+sorted_data <- student_data %>% 
+  arrange(coursework_mark)
+
+View(sorted_data)
+
+#question3
+library(dplyr)
+
+# Display only student_name and final_exam_mark
+selected_data <- student_data %>% 
+  select(student_name, final_exam_mark)
+
+View(selected_data)
+
+#question4
+# Number of rows and columns in the dataset
+dim(student_data)
+
+# Or separately:
+nrow(student_data)   # number of rows
+ncol(student_data)   # number of columns
+
+
+# mydata1: failed students, sorted by final_exam_mark DESCENDING (highest fail mark first)
+library(dplyr)
+library(readr)
+student_data<- read.csv("C:/Users/aalie/Downloads/student_data.csv")
+mydata<- arrange(filter(student_data,final_exam_mark> 40),final_exam_mark)
+View(mydata)
+
+#data mutate
+mydata4 = student_data%>% mutate(Total_Mark=(coursework_mark+ final_exam_mark/200*100))
+View(mydata4)
+
+
+# Descriptive statistics
+data <- iris          # now `data` is a data frame, not the function
+str(data)
+
+sd(data$Sepal.Length)
+min(data$Sepal.Length)
+max(data$Sepal.Length)
+sd(iris$Sepal.Length)
+min(iris$Sepal.Length)   # this produces 4.3
+max(iris$Sepal.Length)   # this produces 7.9
+mean(data$Sepal.Length) #this produces 5.843333
+median(data$Sepal.Length) #this produces 5.8
+
+summary(data)
+summary(data$Sepal.Length)
+
+class(data)
+
+
+#quantile
+# Create the vector A with 9 values
+A <- c(170.2, 181.5, 188.9, 163.9, 166.4, 163.7, 160.4, 175.8, 181.5)
+
+# Use the quantile function
+quantile(A)
+sort(A)
+
+#boxplot
+data<-c(30,24,26,28,29,28,27,26,32,34,13,15,14,31,29,28,24,25,30,34,35,27,30,34,44,48)
+boxplot(data, main = "Boxplot")
+first_q <- quantile(data, 0.25)   # 26
+third_q <- quantile(data, 0.75)   # 31.75
+
+iqr <- IQR(data)                  # calculate IQR and store it
+
+le <- first_q - 1.5 * iqr         # lower bound
+ue <- third_q + 1.5 * iqr         # upper bound
+
+le
+ue
+
+
+#counting column and row
+nrow(iris)
+ncol(iris)
+sum(is.na(iris$Sepal.Length))
+
+#Histogram
+hist(iris$Sepal.Length,
+     main = "Histogram of Sepal Length",
+     xlab = "Sepal Length (cm)",
+     ylab = "Frequency",
+     col = "lightblue",
+     border = "black")
+}
+
+
+#question5
+# 1. View the first few rows of the dataset
+head(student_data)
+
+# 2. View the structure of the dataset (column names, data types, sample values)
+str(student_data)
+
+# 3. Get summary statistics for each column
+summary(student_data)
+
+# 4. Check the number of rows and columns
+dim(student_data)
+
+# 5. List the column (variable) names
+names(student_data)
+
+# 6. Check the data type of the whole object
+class(student_data)
+
+# 7. View the entire dataset in spreadsheet form
+View(student_data)
+
+#activity6
+An outlier is a data point that lies unusually far from the rest of the data. The most common method uses the IQR (Interquartile Range) rule:
+  
+  Q1 = 25th percentile, Q3 = 75th percentile
+IQR = Q3 − Q1
+Lower bound = Q1 − 1.5 × IQR
+Upper bound = Q3 + 1.5 × IQR
+Any value below the lower bound or above the upper bound is considered an outlier.
+
+#howtouse
+# 1. Read the dataset
+student_data <- read.csv("C:/Users/aalie/Downloads/student_data.csv")
+
+# 2. Calculate Q1, Q3, and IQR
+first_q <- quantile(student_data$final_exam_mark, 0.25)
+third_q <- quantile(student_data$final_exam_mark, 0.75)
+iqr_val <- IQR(student_data$final_exam_mark)
+
+# 3. Calculate lower and upper bounds
+lower_bound <- first_q - 1.5 * iqr_val
+upper_bound <- third_q + 1.5 * iqr_val
+
+lower_bound
+upper_bound
+
+# 4. Identify the outliers
+outliers <- student_data[student_data$final_exam_mark < lower_bound | 
+                           student_data$final_exam_mark > upper_bound, ]
+
+View(outliers)
